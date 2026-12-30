@@ -1,0 +1,92 @@
+{
+  "target_frame_region": [
+    210,
+    54,
+    154,
+    56
+  ],
+  "target_health_region": [
+    236,
+    71,
+    112,
+    16
+  ],
+  "slot1_region": [
+    363,
+    983,
+    46,
+    46
+  ],
+  "slot2_region": [
+    412,
+    986,
+    40,
+    40
+  ],
+  "level_region": [
+    24,
+    90,
+    28,
+    20
+  ],
+  "slot2_ready_brightness": 66.9,
+  "target_match_threshold": 0.55,
+  "dead_threshold": 0.06,
+  "melee_min_interval": 1.5,
+  "loop_delay": 0.18,
+  "retarget_grace": 0.4,
+  "brightness_tolerance": 22,
+  "hp_green_lo": [
+    33,
+    60,
+    60
+  ],
+  "hp_green_hi": [
+    95,
+    255,
+    255
+  ],
+  "auto_yellow_lo": [
+    20,
+    110,
+    120
+  ],
+  "auto_yellow_hi": [
+    36,
+    255,
+    255
+  ],
+  "auto_yellow_min": 7,
+  "self_portrait_region": [
+    360,
+    60,
+    60,
+    48
+  ],
+  "self_target_click": [
+    150,
+    72
+  ],
+  "self_match_threshold": 0.62,
+  "player_health_region": [
+    90,
+    73,
+    116,
+    10
+  ],
+  "flee_threshold": 0.3,
+  "safe_pull_hp": 0.55,
+  "ability_slots": [
+    {
+      "key": "2",
+      "region": [
+        412,
+        986,
+        40,
+        40
+      ],
+      "ready_brightness": 66.9,
+      "min_interval": 1.5
+    }
+  ]
+}

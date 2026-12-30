@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Capturas scratch y estado en runtime
+_cal_full.png
+_crop.png
+_estado.txt
+_stop.flag
+_farmlog.txt
