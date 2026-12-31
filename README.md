@@ -1,7 +1,13 @@
 # ⚔ LEVEO — bot de combate por visión para WoW Classic
 
+### 🏷️ Versión actual: **v2.7** (última)
+
 **Desarrollado por Cuervo 49** · proyecto de **investigación y QA** sobre automatización
 por visión por computadora en un **servidor privado propio** de WoW Classic.
+
+> Esta es la versión **v2.7**: arquitectura de **6 agentes** (Caminante, Cazador,
+> Defensa, Encarar, Supervisor, Acercador) + detección de muerte. Es la versión
+> de referencia del proyecto.
 
 > LEVEO **NO inyecta código ni lee la memoria del juego**. Solo **mira la pantalla**
 > (captura + OpenCV) y envía **teclado virtual** con `SendInput` por *scancodes*

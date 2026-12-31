@@ -22,7 +22,7 @@ except Exception:
     _kdx = None
 
 # Version del bot: SUBE este numero en cada mejora. Se ve en el pie y en el titulo.
-VERSION = "v2.8"
+VERSION = "v2.7"
 
 # Que hace cada fase (corto y al grano) para el panel.
 PHASE_DESC = {
@@ -87,6 +87,9 @@ class App:
 
         self._build()
         self._poll()
+        # Auto-arranque: si existe _autostart.flag, empezar a farmear solo.
+        if os.path.exists("_autostart.flag"):
+            self.root.after(1500, self._start)
 
     # ---------------- UI ----------------
     def _build(self):
@@ -268,6 +271,15 @@ class App:
         secs = e.elapsed()
         self.time_var.set("Activo: " + str(dt.timedelta(seconds=secs)).rjust(8, "0")[:8]
                           .replace(" ", "0"))
+        # Escribir estado a _estado.txt para poder vigilar el bot desde fuera.
+        try:
+            with open("_estado.txt", "w", encoding="utf-8") as f:
+                f.write(f"activo={e.active} | kills={e.kills} | "
+                        f"nivel={e.start_level}->{e.current_level} | "
+                        f"mi_vida={php}% | dead={getattr(e,'dead',False)} | "
+                        f"agente={ag} | {e.msg}\n")
+        except Exception:
+            pass
         self._check_schedule()
         self.root.after(200, self._poll)
 
@@ -285,4 +297,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
