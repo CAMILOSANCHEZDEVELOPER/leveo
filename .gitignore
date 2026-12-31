@@ -8,3 +8,6 @@ _crop.png
 _estado.txt
 _stop.flag
 _farmlog.txt
+_launch_log.txt
+_revive.flag
+*.lnk

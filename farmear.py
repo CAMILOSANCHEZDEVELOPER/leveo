@@ -20,7 +20,7 @@ try:
         line = (f"{int(time.time()-t0):4d}s | kills={e.kills} | "
                 f"nivel={e.start_level}->{e.current_level} | "
                 f"mi_vida={e.player_hp*100:3.0f}% | obj={e.target_hp*100:3.0f}% | "
-                f"danger={e.danger} | {e.msg}")
+                f"dead={e.dead} | agente={getattr(e,'agent','-')} | {e.msg}")
         with open("_estado.txt", "w", encoding="utf-8") as f:
             f.write(line + "\n")
         if e.kills != last_kills:

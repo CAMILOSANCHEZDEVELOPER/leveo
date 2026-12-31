@@ -68,19 +68,32 @@ def _get_template():
     return _template
 
 
+def _bar_mask(hsv, cfg):
+    """Mascara de la barra de vida del objetivo: VERDE (vida alta) + ROJO (vida baja).
+    Robusto a cualquier nivel de vida: el marco se detecta igual lleno que casi muerto."""
+    green = cv2.inRange(hsv, np.array(cfg.get("hp_green_lo", [35, 80, 80])),
+                        np.array(cfg.get("hp_green_hi", [95, 255, 255])))
+    # AMARILLO: los bichos NEUTRALES (nombre amarillo) muestran la barra del
+    # marco de objetivo en amarillo, que no es ni verde ni rojo. Sin esto, el
+    # bot "no veia" objetivo sobre un bicho neutral y no atacaba.
+    yellow = cv2.inRange(hsv, np.array([16, 80, 90]), np.array([34, 255, 255]))
+    red1 = cv2.inRange(hsv, np.array([0, 90, 80]), np.array([12, 255, 255]))
+    red2 = cv2.inRange(hsv, np.array([168, 90, 80]), np.array([180, 255, 255]))
+    return green | yellow | red1 | red2
+
+
 def has_target(cfg, threshold=None):
-    """True si el marco de objetivo esta visible (algo seleccionado: enemigo O nosotros)."""
-    if threshold is None:
-        threshold = cfg.get("target_match_threshold", 0.65)
-    region = cfg["target_frame_region"]
+    """True si hay un objetivo seleccionado. Detecta la BARRA DE VIDA del marco
+    (verde O roja), no una plantilla: asi funciona a cualquier nivel de vida
+    (antes, con la barra en rojo, la plantilla verde dejaba de coincidir)."""
+    region = cfg["target_health_region"]
     img = grab(region)
-    tpl = _get_template()
-    # Si el template es mas grande que la region, no se puede comparar
-    if tpl.shape[0] > img.shape[0] or tpl.shape[1] > img.shape[1]:
-        return False, 0.0
-    res = cv2.matchTemplate(img, tpl, cv2.TM_CCOEFF_NORMED)
-    score = float(res.max())
-    return score >= threshold, score
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    bar = _bar_mask(hsv, cfg)
+    col_has = bar.sum(axis=0) > 0
+    frac = float(col_has.mean())            # fraccion del ancho con barra
+    thr = cfg.get("target_bar_min", 0.5) if threshold is None else threshold
+    return frac >= thr, frac
 
 
 # ---------------------------------------------------------------------------
@@ -129,16 +142,16 @@ def enemy_target(cfg):
 # 2) VIDA DEL OBJETIVO  -> fraccion de la barra que sigue "verde"
 # ---------------------------------------------------------------------------
 def target_health(cfg):
-    """Devuelve 0.0 a 1.0 (fraccion de vida restante del objetivo)."""
+    """Devuelve 0.0 a 1.0 (fraccion de vida restante del objetivo).
+
+    Usa la barra COMPLETA (verde + amarillo + ROJO): a vida baja la barra es roja,
+    y si solo mirabamos verde leia ~0% con el bicho todavia al 20% -> el bot creia
+    'muerto/sin objetivo' y DEJABA DE ATACAR. Con rojo incluido lee 0.20 de verdad."""
     region = cfg["target_health_region"]
     img = grab(region)
     hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    # Verde de la barra de vida (ajustable). Tambien capta verde-amarillo.
-    lo = np.array(cfg.get("hp_green_lo", [35, 70, 70]))
-    hi = np.array(cfg.get("hp_green_hi", [95, 255, 255]))
-    mask = cv2.inRange(hsv, lo, hi)
-    # Por columnas: que fraccion del ancho tiene verde = vida restante
-    col_has = mask.sum(axis=0) > 0
+    bar = _bar_mask(hsv, cfg)
+    col_has = bar.sum(axis=0) > 0
     return float(col_has.mean())
 
 
@@ -154,6 +167,26 @@ def player_health(cfg):
     filled = (v > 70) & (s > 55)
     col_has = filled.any(axis=0)
     return float(col_has.mean())
+
+
+def facing_error(cfg):
+    """True si WoW muestra el letrero ROJO de error en el centro-arriba de la
+    pantalla (p.ej. 'Debes estar frente a tu objetivo'). Es la senal MAS fiable
+    de que NO estamos encarados al bicho. Detecta texto rojo brillante en la
+    region 'facing_error_region' [left,top,w,h] (por defecto el sitio estandar
+    del UIErrorsFrame de WoW, centrado arriba)."""
+    region = cfg.get("facing_error_region", [600, 170, 720, 70])
+    try:
+        img = grab(region)
+    except Exception:
+        return False
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    h = hsv[:, :, 0]; s = hsv[:, :, 1]; val = hsv[:, :, 2]
+    # Rojo brillante: matiz cerca de 0 o 180, saturado y claro (el texto de error).
+    red = (((h <= 12) | (h >= 168)) & (s > 120) & (val > 120))
+    cnt = int(red.sum())
+    # El texto ocupa varias columnas: exigimos una cantidad minima de pixeles rojos.
+    return cnt >= cfg.get("facing_error_min", 60)
 
 
 # ---------------------------------------------------------------------------

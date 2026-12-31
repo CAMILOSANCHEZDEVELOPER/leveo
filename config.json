@@ -1,27 +1,27 @@
 {
   "target_frame_region": [
-    210,
-    54,
-    154,
-    56
-  ],
-  "target_health_region": [
-    236,
-    71,
-    112,
-    16
-  ],
-  "slot1_region": [
-    363,
-    983,
-    46,
+    216,
+    50,
+    132,
     46
   ],
-  "slot2_region": [
-    412,
+  "target_health_region": [
+    248,
+    63,
+    118,
+    10
+  ],
+  "slot1_region": [
+    365,
     986,
-    40,
-    40
+    42,
+    42
+  ],
+  "slot2_region": [
+    410,
+    986,
+    42,
+    42
   ],
   "level_region": [
     24,
@@ -34,7 +34,7 @@
   "dead_threshold": 0.06,
   "melee_min_interval": 1.5,
   "loop_delay": 0.18,
-  "retarget_grace": 0.4,
+  "retarget_grace": 0.6,
   "brightness_tolerance": 22,
   "hp_green_lo": [
     33,
@@ -58,10 +58,10 @@
   ],
   "auto_yellow_min": 7,
   "self_portrait_region": [
-    360,
-    60,
-    60,
-    48
+    382,
+    50,
+    56,
+    44
   ],
   "self_target_click": [
     150,
@@ -69,9 +69,9 @@
   ],
   "self_match_threshold": 0.62,
   "player_health_region": [
-    90,
-    73,
-    116,
+    98,
+    79,
+    118,
     10
   ],
   "flee_threshold": 0.3,
@@ -88,5 +88,72 @@
       "ready_brightness": 66.9,
       "min_interval": 1.5
     }
-  ]
+  ],
+  "auto_target": true,
+  "acquire_interval": 0.8,
+  "stuck_timeout": 8.0,
+  "approach_key": "w",
+  "approach_burst": 0.45,
+  "scan_key": "right",
+  "scan_duration": 0.5,
+  "scan_after_idle": 1,
+  "auto_approach": false,
+  "reface_enabled": true,
+  "reface_nodamage": 0.9,
+  "reface_turn": 0.28,
+  "reface_step": 0.4,
+  "roam_enabled": true,
+  "roam_step": 1.0,
+  "roam_turn": 0.18,
+  "roam_turn_every": 4,
+  "roam_big_turn": 1.3,
+  "roam_big_turn_every": 16,
+  "keep_foreground": true,
+  "window_title": "World of Warcraft",
+  "flee_enabled": false,
+  "flee_critical": 0.25,
+  "flee_target_above": 0.6,
+  "flee_after": 5.0,
+  "flee_turn": 1.6,
+  "flee_run": 3.0,
+  "reface_step_after": 2.0,
+  "flee_hard_critical": 0.15,
+  "rest_below": 0.3,
+  "rest_until": 0.75,
+  "target_bar_min": 0.5,
+  "reattack_interval": 1.5,
+  "min_fight_time": 0.8,
+  "focus_interval": 0.5,
+  "reposition_after": 5.0,
+  "reposition_turn": 0.4,
+  "reposition_step": 0.25,
+  "giveup_timeout": 15.0,
+  "dead_confirm_hp": 0.15,
+  "acquire_bar_min": 0.5,
+  "approach_step": 0.9,
+  "approach_interval": 0.7,
+  "giveup_nodamage": 6.0,
+  "patrol_radius": 6.0,
+  "melee_key": "2",
+  "melee_cooldown": 6.5,
+  "behind_nodamage": 1.5,
+  "face_turn": 0.3,
+  "face_interval": 0.8,
+  "hit_delta": 0.02,
+  "patrol_quarter_turn": 0.9,
+  "patrol_max_leg": 6,
+  "patrol_min_leg": 2,
+  "loop_period": 20,
+  "dash_bursts": 4,
+  "facing_error_region": [
+    600,
+    170,
+    720,
+    70
+  ],
+  "facing_error_min": 60,
+  "face_flip_after": 2.5,
+  "supervisor_lost": 2.5,
+  "dead_player_hp": 0.04,
+  "dead_confirm_secs": 4.0
 }
