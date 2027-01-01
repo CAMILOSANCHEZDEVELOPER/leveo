@@ -38,8 +38,11 @@ Zona de inicio Tauren. Llanura abierta con árboles dispersos.
   A **nivel < 10 NO hay penalización** por resucitar en el cementerio (lo confirma el juego).
 
 ## ⚠️ Aprendizaje de QA (muy importante)
-En la 1ª prueba el bot **mató al Zancudo y contó +1**, pero el personaje **murió**
-después (probablemente 2 Zancudos, o quedó quieto recibiendo golpes mientras el bot
-esperaba el siguiente objetivo). **El bot todavía NO vigila NUESTRA propia vida.**
-→ Próxima mejora prioritaria: leer la barra de vida del jugador y, si baja de un
-umbral, huir / dejar de pelear / avisar. (Ver hoja de ruta en README.)
+En las primeras pruebas el bot **mató al Zancudo y contó +1**, pero el personaje
+**murió** después (2 Zancudos a la vez, o quedó recibiendo golpes mientras el bot
+esperaba el siguiente objetivo). Quedó registrado un kill con *"mi vida 4%"*.
+
+✅ **RESUELTO en v3.0:** se añadió el **Agente 0 · Supervivencia** con prioridad
+máxima. Lee NUESTRA barra de vida y, si baja de `flee_hp` (35%), deja de pelear,
+suelta el objetivo y huye si lo siguen golpeando; no vuelve a farmear hasta
+regenerar a `survive_until` (80%). Ajustable en `config.json`.

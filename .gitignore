@@ -2,12 +2,18 @@
 __pycache__/
 *.pyc
 
-# Capturas scratch y estado en runtime
-_cal_full.png
-_crop.png
+# Estado en runtime y banderas
 _estado.txt
 _stop.flag
 _farmlog.txt
 _launch_log.txt
 _revive.flag
+_autostart.flag
+
+# Capturas scratch
+_cal_full.png
+_crop.png
 *.lnk
+
+# Datos de runtime (se generan al usar el bot; no se versionan)
+datos/*.csv

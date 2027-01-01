@@ -1,0 +1,39 @@
+{
+  "_comment": "Cerebro de mapas de LEVEO. Semilla con zonas conocidas de World of Warcraft: Forever (lanzamiento oficial Blizzard, nov 2026, estilo Classic+). Los rangos de nivel son APROXIMADOS (Forever no publica rangos fijos; fuentes: Wowhead/Mobalytics) y los recursos son pistas, NO coordenadas exactas: Forever reimagina zonas, asi que las posiciones reales las APRENDE el bot en vivo (datos/eventos.csv). Amplia esta lista a medida que exploremos.",
+  "_fuentes": ["warcraft.wiki.gg/wiki/WoW_Forever", "wowhead.com/forever", "mobalytics.gg/wow-forever"],
+  "coord_sistema": "Cada zona usa coordenadas 0-100 en X e Y (bajo el minimapa). Son por-zona: las mismas X,Y en zonas distintas son lugares distintos -> por eso guardamos siempre el mapa junto a las coords.",
+
+  "continentes": {
+    "Kalimdor": {
+      "faccion_dominante": "Horda",
+      "zonas": [
+        {"nombre": "Mulgore", "subzona_inicio": "Mesa de la Nube Roja", "faccion": "Horda", "nivel": [1, 10], "recursos": ["cobre", "estano", "paz (peacebloom)", "hoja de plata (silverleaf)"], "nota": "Zona inicial Tauren. Cobre/estano en los bordes montanosos y entradas de cuevas."},
+        {"nombre": "Durotar", "faccion": "Horda", "nivel": [1, 10], "recursos": ["cobre", "paz", "hoja de plata"], "nota": "Zona inicial Orco/Trol."},
+        {"nombre": "Los Baldios (The Barrens)", "faccion": "Horda", "nivel": [10, 25], "recursos": ["cobre", "estano", "hoja de plata", "zarza (bruiseweed)"], "nota": "Gran zona de transicion horda."},
+        {"nombre": "Teldrassil", "faccion": "Alianza", "nivel": [1, 11], "recursos": ["cobre", "paz", "hoja de plata"], "nota": "Zona inicial Elfa de la noche."},
+        {"nombre": "Shen'dralas", "faccion": "Neutral", "nivel": null, "recursos": [], "nota": "Zona NUEVA de Forever (por confirmar)."},
+        {"nombre": "Monte Hyjal", "faccion": "Neutral", "nivel": null, "recursos": [], "nota": "Zona reimaginada/nueva en Forever (por confirmar)."}
+      ]
+    },
+    "Reinos del Este (Eastern Kingdoms)": {
+      "faccion_dominante": "Alianza",
+      "zonas": [
+        {"nombre": "Dun Morogh", "faccion": "Alianza", "nivel": [1, 10], "recursos": ["cobre", "paz", "hoja de plata"], "nota": "Zona inicial Enano/Gnomo."},
+        {"nombre": "Bosque de Elwynn", "faccion": "Alianza", "nivel": [1, 10], "recursos": ["cobre", "paz", "hoja de plata"], "nota": "Zona inicial Humana."},
+        {"nombre": "Tirisfal (Tirisfal Glades)", "faccion": "Horda", "nivel": [1, 12], "recursos": ["cobre", "paz", "hoja de plata"], "nota": "Zona inicial No-muerto."},
+        {"nombre": "Riverglades", "faccion": "Neutral", "nivel": [35, 45], "recursos": [], "nota": "Zona NUEVA de Forever."}
+      ]
+    },
+    "Zephras Isle": {
+      "faccion_dominante": "Neutral",
+      "zonas": [
+        {"nombre": "Zephras Isle", "faccion": "Neutral", "nivel": [1, 5], "recursos": [], "nota": "Zona inicial aerea NUEVA de Forever (prologo comun)."}
+      ]
+    }
+  },
+
+  "aprendido": {
+    "_comment": "El bot rellena aqui lo que descubre en vivo (resumen agregado por mapa). El detalle fino va en datos/eventos.csv.",
+    "mapas": {}
+  }
+}
